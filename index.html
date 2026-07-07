@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR & SCARLET | Elite Design Bureau</title>
+    <!-- Google Fonts: High-end Serif and Clean Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@100;300;600&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #990000;
+            --hover-red: #d40000;
+            --bg-black: #050505;
+            --card-black: #0f0f0f;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* Hide default cursor on desktop for custom experience */
+            cursor: none;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-red);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* --- Special Effect: Custom Cursor --- */
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+        }
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(153, 0, 0, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 15px 50px;
+            background: rgba(5, 5, 5, 0.95);
+            border-bottom: 1px solid rgba(153, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--primary-red);
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            margin-left: 40px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            opacity: 0.7;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--primary-red);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .hero-bg-accent {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(153, 0, 0, 0.18) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 300;
+            line-height: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-red);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            border: 1px solid var(--primary-red);
+            color: white;
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            transition: var(--transition);
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: var(--primary-red);
+            box-shadow: 0 0 30px rgba(153, 0, 0, 0.4);
+        }
+
+        /* --- Services Section --- */
+        .section {
+            padding: 150px 10%;
+        }
+
+        .section-header {
+            margin-bottom: 80px;
+        }
+
+        .section-header span {
+            color: var(--primary-red);
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            margin-top: 10px;
+            font-weight: 400;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2px;
+            background-color: rgba(255, 255, 255, 0.05); /* Grid line effect */
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card {
+            background-color: var(--bg-black);
+            padding: 60px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            background-color: var(--card-black);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--primary-red);
+            transition: var(--transition);
+        }
+
+        .card:hover::before {
+            height: 100%;
+        }
+
+        .card-num {
+            font-family: serif;
+            font-size: 1.2rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        /* --- About Me Styles --- */
+        .about-me-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-me-image {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: #111;
+            border: 1px solid rgba(153, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-me-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(110%);
+            transition: var(--transition);
+        }
+
+        .about-me-image:hover img {
+            filter: grayscale(0%) contrast(100%);
+            transform: scale(1.05);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 100px 10% 50px;
+            border-top: 1px solid rgba(153, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-family: serif;
+            letter-spacing: 10px;
+            margin-bottom: 40px;
+        }
+
+        .footer-links {
+            margin-bottom: 50px;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .copyright {
+            font-size: 0.6rem;
+            color: #444;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            * { cursor: auto; }
+            .cursor, .cursor-follower { display: none; }
+            nav { padding: 20px; }
+            .nav-links { display: none; }
+            .section-header h2 { font-size: 2.5rem; }
+            .card { padding: 40px; }
+            .about-me-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor Elements -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Red background glow -->
+    <div class="hero-bg-accent" id="hero-glow"></div>
+
+    <nav id="navbar">
+        <div class="logo"><span>RED</span>JANSEN</div>
+        <div class="nav-links">
+            <a href="#about" class="mag-element">Philosophy</a>
+            <a href="#aboutme" class="mag-element">About Me</a> <!-- Added this link -->
+            <a href="#services" class="mag-element">Expertise</a>
+            <a href="#contact" class="mag-element">Inquire</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1500">
+            <p>RED JANSEN NERVIOL</p>
+            <h1>My Portfolio For<br><span>Website </span>Design</h1>
+            <a href="#services" class="btn mag-element">View My Portfolio</a>
+        </div>
+    </section>
+
+    <!-- New About Me Section -->
+    <section id="aboutme" class="section">
+        <div class="section-header" data-aos="fade-up">
+            <span>The Architect</span>
+            <h2>About Me</h2>
+        </div>
+        <div class="about-me-container">
+            <div class="about-me-image mag-element" data-aos="fade-right">
+                <!-- Replace 'src' with your actual image path -->
+                <img src="https://via.placeholder.com/800x1000" alt="Red Jansen Nerviol">
+            </div>
+            <div class="about-me-text" data-aos="fade-left">
+                <h3 class="serif" style="font-size: 2.5rem; margin-bottom: 20px;">Red Jansen Nerviol</h3>
+                <p style="color: var(--text-gray); font-size: 1.1rem; font-weight: 300; margin-bottom: 25px;">
+                    I am a digital craftsman and designer focused on high-performance aesthetics. My approach combines the raw power of modern technology with the timeless elegance of elite design principles.
+                </p>
+                <p style="color: var(--text-gray); font-size: 1.1rem; font-weight: 300; margin-bottom: 25px;">
+                    Driven by the pursuit of perfection, I create digital experiences for brands that refuse to settle for the ordinary. Every pixel is a calculated decision; every layout is a strategic move.
+                </p>
+                <a href="#contact" class="btn mag-element" style="padding: 12px 30px;">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="section-header" data-aos="fade-right">
+            <span>Our Philosophy</span>
+            <h2>Quiet Luxury.<br>Dominant Presence.</h2>
+        </div>
+        <div style="max-width: 600px; margin-left: auto;" data-aos="fade-left">
+            <p style="color: var(--text-gray); font-size: 1.1rem; font-weight: 300;">
+                We specialize in creating digital assets for firms that value discretion, precision, and visual authority. In a world of noise, we offer the elegance of silence and the power of refined design.
+            </p>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="section-header" data-aos="fade-up">
+            <span>The Expertise</span>
+            <h2>Select Disciplines</h2>
+        </div>
+        <div class="grid">
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <span class="card-num">01</span>
+                <h3>Brand Identity</h3>
+                <p>Architecting visual systems that command immediate respect and long-term legacy.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <span class="card-num">02</span>
+                <h3>Digital Craft</h3>
+                <p>Hyper-responsive platforms built with the latest technological frameworks for elite performance.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <span class="card-num">03</span>
+                <h3>Strategy Counsel</h3>
+                <p>High-level digital positioning for industry leaders and luxury conglomerates.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section" style="text-align: center;">
+        <div data-aos="zoom-in">
+            <h2 class="serif" style="font-size: 4rem; margin-bottom: 30px;">Begin the Commission</h2>
+            <a href="mailto:office@noirscarlet.com" class="btn mag-element">Contact Bureau</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">NOIR<span>&</span>SCARLET</div>
+        <div class="footer-links">
+            <a href="#" class="mag-element">Instagram</a>
+            <a href="#" class="mag-element">LinkedIn</a>
+            <a href="#" class="mag-element">Privacy</a>
+        </div>
+        <p class="copyright">&copy; 2026 NOIR & SCARLET BUREAU. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true,
+            duration: 1000
+        });
+
+        // Navbar Scroll Effect
+        window.onscroll = function() {
+            const nav = document.getElementById('navbar');
+            if (window.pageYOffset > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        };
+
+        // --- Custom Cursor & Magnetic Effect Logic ---
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+        const glow = document.getElementById('hero-glow');
+        const magElements = document.querySelectorAll('.mag-element, .card');
+
+        let mouseX = 0, mouseY = 0;
+        let ballX = 0, ballY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+
+            // Parallax Glow Effect
+            const xVal = (window.innerWidth / 2 - mouseX) * 0.05;
+            const yVal = (window.innerHeight / 2 - mouseY) * 0.05;
+            glow.style.transform = `translate(calc(-50% + ${xVal}px), calc(-50% + ${yVal}px))`;
+        });
+
+        // Smooth Follower Animation
+        function animateFollower() {
+            ballX += (mouseX - ballX) * 0.15;
+            ballY += (mouseY - ballY) * 0.15;
+            
+            follower.style.left = (ballX - 20) + 'px';
+            follower.style.top = (ballY - 20) + 'px';
+            
+            requestAnimationFrame(animateFollower);
+        }
+        animateFollower();
+
+        // Hover States
+        magElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                follower.style.transform = 'scale(1.5)';
+                follower.style.background = 'rgba(153, 0, 0, 0.1)';
+                cursor.style.transform = 'scale(0.5)';
+            });
+            el.addEventListener('mouseleave', () => {
+                follower.style.transform = 'scale(1)';
+                follower.style.background = 'transparent';
+                cursor.style.transform = 'scale(1)';
+                el.style.transform = `translate(0px, 0px)`;
+            });
+
+            // Magnetic Pull Logic
+            el.addEventListener('mousemove', (e) => {
+                if (el.classList.contains('mag-element')) {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
